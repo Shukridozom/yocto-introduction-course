@@ -5,7 +5,7 @@ This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
 rm -f *.o *.so hello main.d message.d
-aarch64-linux-gcc -MMD -c message.c -o message.o
+aarch64-linux-gcc -fPIC -MMD -c message.c -o message.o
 aarch64-linux-gcc -shared message.o -o libmessage.so
 aarch64-linux-gcc -MMD -c main.c -o main.o
 aarch64-linux-gcc libmessage.so main.o -Wl,-rpath,'$ORIGIN' -o hello
