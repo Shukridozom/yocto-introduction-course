@@ -1,0 +1,32 @@
+# export the path to "qemu-system-aarch64" here if it is not already exported
+
+LOG_FILE=log.txt
+
+rm -f "${LOG_FILE}"
+
+cd boot || exit 1
+
+stdbuf -o0 -e0 qemu-system-aarch64 \
+	-M raspi4b \
+	-kernel u-boot.bin \
+	-dtb bcm2711-rpi-4-b.dtb \
+	-display none \
+	-serial null \
+	-serial mon:stdio > "../${LOG_FILE}" &
+
+QEMU_PID=$!
+
+timeout 30s bash -c '
+    while ! tail -n 1 "$1" | grep -q "U-Boot>"; do
+        sleep 2
+    done
+' _ "../${LOG_FILE}"
+
+STATUS=$?
+
+kill $QEMU_PID 2>/dev/null
+wait $QEMU_PID 2>/dev/null
+
+if [ $STATUS -ne 0 ]; then
+    exit 1
+fi
