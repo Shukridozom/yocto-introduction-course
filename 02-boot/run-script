@@ -1,6 +1,6 @@
 # export the path to "qemu-system-aarch64" here if it is not already exported
 
-LOG_FILE=log.txt
+LOG_FILE=u-boot.log
 
 rm -f "${LOG_FILE}"
 
